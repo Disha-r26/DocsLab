@@ -1,0 +1,15 @@
+# StudentAPI
+
+> REST API under `/v1` for registering student records and retrieving them by ID, authenticated with `X-API-Key`.
+
+Use the Markdown documentation below for authentication headers, endpoint paths, strict field validation rules, copy-paste JSON request/response examples, error recovery, and the create-then-fetch workflow.
+
+## API Reference
+
+- [StudentAPI Reference](index.md): Complete guide covering `/v1` base path, `X-API-Key` auth, `POST /v1/students`, `GET /v1/students/{id}`, copy-paste JSON payloads, error codes with fixes, and the create-then-fetch workflow.
+
+## Optional
+
+- [Authentication](index.md#authentication): Required `X-API-Key` header (`sk_demo_docslab`) and `application/json` content type.
+- [Create-Then-Fetch Workflow](index.md#end-to-end-workflow-create-then-fetch): End-to-end steps to create a student and confirm the record via `GET`.
+- [Error Response Format](index.md#error-response-format): Canonical `{"error": {"code", "message", "field"}}` payload structure for `401`, `404`, `409`, and `422`.

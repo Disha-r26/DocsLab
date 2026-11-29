@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentAPI v1 Reference Documentation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; color: #1f2937; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1, h2, h3 { color: #111827; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.92rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; font-weight: 600; }
+    code { background: #f3f4f6; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>StudentAPI v1 Reference</h1>
+  <p>REST interface for student registration and record retrieval.</p>
+
+  <h2>Overview</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Property</th>
+        <th>Specification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Base Path</td>
+        <td><code>/v1</code></td>
+      </tr>
+      <tr>
+        <td>Authentication</td>
+        <td>Required request header <code>X-API-Key</code> with value <code>sk_demo_docslab</code>.</td>
+      </tr>
+      <tr>
+        <td>Media Type</td>
+        <td><code>application/json</code> for request and response bodies.</td>
+      </tr>
+      <tr>
+        <td>Success Envelope</td>
+        <td>JSON object containing a top-level <code>data</code> object.</td>
+      </tr>
+      <tr>
+        <td>Error Envelope</td>
+        <td>JSON object containing <code>error</code> with keys <code>code</code> (string), <code>message</code> (string), and <code>field</code> (string or null).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Endpoints</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Path</th>
+        <th>Summary</th>
+        <th>Auth Required</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>POST</code></td>
+        <td><code>/v1/students</code></td>
+        <td>Create a student record.</td>
+        <td>Yes (<code>X-API-Key</code>)</td>
+      </tr>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/v1/students/{id}</code></td>
+        <td>Retrieve a student record by identifier.</td>
+        <td>Yes (<code>X-API-Key</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>POST /v1/students</h2>
+  <p>Registers a new student. Request body must be a strict JSON object; unrecognized keys are rejected.</p>
+
+  <h3>Request Body Parameters</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Required</th>
+        <th>Constraints</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>name</code></td>
+        <td><code>string</code></td>
+        <td>Yes</td>
+        <td>1 to 120 characters after trimming whitespace; non-blank.</td>
+      </tr>
+      <tr>
+        <td><code>email</code></td>
+        <td><code>string</code></td>
+        <td>Yes</td>
+        <td>Valid email format (<code>local@domain.tld</code>), 3 to 254 characters, no whitespace, case-insensitively unique.</td>
+      </tr>
+      <tr>
+        <td><code>branch</code></td>
+        <td><code>string</code></td>
+        <td>Yes</td>
+        <td>Exact uppercase enumeration value: <code>CSE</code>, <code>ECE</code>, <code>EEE</code>, <code>ME</code>, or <code>CE</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Response Fields (201 Created)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data.id</code></td>
+        <td><code>string</code></td>
+        <td>Generated unique student identifier (prefixed with <code>stu_</code>).</td>
+      </tr>
+      <tr>
+        <td><code>data.name</code></td>
+        <td><code>string</code></td>
+        <td>Registered student name.</td>
+      </tr>
+      <tr>
+        <td><code>data.email</code></td>
+        <td><code>string</code></td>
+        <td>Registered student email address.</td>
+      </tr>
+      <tr>
+        <td><code>data.branch</code></td>
+        <td><code>string</code></td>
+        <td>Registered academic branch code.</td>
+      </tr>
+      <tr>
+        <td><code>data.created_at</code></td>
+        <td><code>string</code></td>
+        <td>Creation timestamp in ISO-8601 UTC format.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Status Codes</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>Condition</th>
+        <th>Error Code(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>201</code></td>
+        <td>Student record created.</td>
+        <td>N/A</td>
+      </tr>
+      <tr>
+        <td><code>401</code></td>
+        <td>Missing or invalid <code>X-API-Key</code> header.</td>
+        <td><code>unauthorized</code> (<code>field</code>: <code>X-API-Key</code>)</td>
+      </tr>
+      <tr>
+        <td><code>409</code></td>
+        <td>Email address already registered.</td>
+        <td><code>duplicate_email</code> (<code>field</code>: <code>email</code>)</td>
+      </tr>
+      <tr>
+        <td><code>422</code></td>
+        <td>Malformed JSON, non-object payload, missing field, invalid field type/format, or unknown field.</td>
+        <td><code>empty_body</code>, <code>invalid_json</code>, <code>invalid_payload</code>, <code>missing_field</code>, <code>extra_field</code>, <code>invalid_name</code>, <code>invalid_email</code>, <code>invalid_branch</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>GET /v1/students/{id}</h2>
+  <p>Fetches an existing student record by its assigned identifier.</p>
+
+  <h3>Path Parameters</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Parameter</th>
+        <th>Type</th>
+        <th>Required</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>id</code></td>
+        <td><code>string</code></td>
+        <td>Yes</td>
+        <td>Unique student identifier returned by <code>POST /v1/students</code> in <code>data.id</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Response Fields (200 OK)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data.id</code></td>
+        <td><code>string</code></td>
+        <td>Student identifier.</td>
+      </tr>
+      <tr>
+        <td><code>data.name</code></td>
+        <td><code>string</code></td>
+        <td>Registered student name.</td>
+      </tr>
+      <tr>
+        <td><code>data.email</code></td>
+        <td><code>string</code></td>
+        <td>Registered student email address.</td>
+      </tr>
+      <tr>
+        <td><code>data.branch</code></td>
+        <td><code>string</code></td>
+        <td>Registered academic branch code.</td>
+      </tr>
+      <tr>
+        <td><code>data.created_at</code></td>
+        <td><code>string</code></td>
+        <td>Creation timestamp in ISO-8601 UTC format.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Status Codes</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>Condition</th>
+        <th>Error Code(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>200</code></td>
+        <td>Student record returned.</td>
+        <td>N/A</td>
+      </tr>
+      <tr>
+        <td><code>401</code></td>
+        <td>Missing or invalid <code>X-API-Key</code> header.</td>
+        <td><code>unauthorized</code> (<code>field</code>: <code>X-API-Key</code>)</td>
+      </tr>
+      <tr>
+        <td><code>404</code></td>
+        <td>No student exists for the specified <code>id</code>.</td>
+        <td><code>not_found</code> (<code>field</code>: <code>id</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
